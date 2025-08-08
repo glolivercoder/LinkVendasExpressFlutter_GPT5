@@ -1,0 +1,77 @@
+{
+  "technologies": {
+    "frontend": [
+      "React (SPA)",
+      "Context API / Hooks",
+      "React Router (rotas)",
+      "CSS Modules/Tailwind (varia por diretório)",
+      "Capacitor (Android build)"
+    ],
+    "backend_aux": [
+      "WooCommerce REST API",
+      "n8n (automação e integrações)",
+      "WordPress Plugins custom (pdv-vendas-*)"
+    ],
+    "services_libraries": [
+      "Melhor Envio API",
+      "Correios API",
+      "Google Gemini API",
+      "Chevereto (imagem)"
+    ],
+    "platforms": ["Web", "Android"],
+    "tooling": ["Gradle", "PowerShell/BAT scripts", "Node/NPM"]
+  },
+  "libraries_summary": [
+    {"name": "React", "purpose": "UI declarativa", "alt_flutter": "Widgets/Material/Cupertino"},
+    {"name": "React Router", "purpose": "Navegação SPA", "alt_flutter": "go_router / Navigator 2.0"},
+    {"name": "Context API", "purpose": "Estado global leve", "alt_flutter": "Provider / Riverpod"},
+    {"name": "Tailwind/CSS", "purpose": "Estilização utilitária", "alt_flutter": "Flutter widgets + ThemeData"},
+    {"name": "Capacitor", "purpose": "Bridge nativo", "alt_flutter": "Flutter nativo (sem bridge)"},
+    {"name": "n8n", "purpose": "Automação de integrações", "alt_flutter": "Manter externo"},
+    {"name": "WooCommerce API", "purpose": "Sync de produtos/pedidos", "alt_flutter": "HTTP via dio"},
+    {"name": "Melhor Envio/Correios", "purpose": "Fretes", "alt_flutter": "HTTP via dio"},
+    {"name": "Gemini API", "purpose": "IA imagens/texto", "alt_flutter": "google_generative_ai"}
+  ],
+  "flutter_conversion": {
+    "state_management": "Riverpod ou Provider para substituir Context API",
+    "routing": "go_router para rotas aninhadas e deep links",
+    "storage": "hive ou drift (SQLite) para dados locais; shared_preferences para chaves simples",
+    "http": "dio para REST; retrofit.dart opcional",
+    "themes": "ThemeData + Material 3; modo escuro via ThemeMode",
+    "background": "workmanager para jobs; isolates para tarefas pesadas",
+    "android_build": "Gradle gerido pelo Flutter; sem Capacitor",
+    "webhooks": "Continuar via n8n/WordPress; app consome REST",
+    "payments_pix_qr": "Gerar QR com qr_flutter; integração bancária permanece externa",
+    "images": "cached_network_image; upload via http/dio"
+  },
+  "links": {
+    "flutter": {
+      "site": "https://flutter.dev",
+      "docs": "https://docs.flutter.dev",
+      "packages": "https://pub.dev"
+    },
+    "state_management": {
+      "provider": "https://pub.dev/packages/provider",
+      "riverpod": "https://pub.dev/packages/flutter_riverpod"
+    },
+    "routing": {"go_router": "https://pub.dev/packages/go_router"},
+    "storage": {
+      "hive": "https://pub.dev/packages/hive",
+      "drift": "https://pub.dev/packages/drift",
+      "shared_preferences": "https://pub.dev/packages/shared_preferences"
+    },
+    "http": {"dio": "https://pub.dev/packages/dio", "retrofit": "https://pub.dev/packages/retrofit"},
+    "themes": {"material3": "https://m3.material.io"},
+    "background": {"workmanager": "https://pub.dev/packages/workmanager"},
+    "qr": {"qr_flutter": "https://pub.dev/packages/qr_flutter"},
+    "images": {"cached_network_image": "https://pub.dev/packages/cached_network_image"},
+    "ai": {"google_generative_ai": "https://pub.dev/packages/google_generative_ai"},
+    "woocommerce": {
+      "rest_docs": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+      "auth": "https://woocommerce.github.io/woocommerce-rest-api-docs/#authentication"
+    },
+    "melhor_envio": {"docs": "https://docs.melhorenvio.com.br/"},
+    "correios": {"rastreamento": "https://www.correios.com.br/"},
+    "n8n": {"docs": "https://docs.n8n.io/"}
+  }
+}

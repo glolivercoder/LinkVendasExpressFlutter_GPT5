@@ -1,0 +1,104 @@
+{
+  "name": "estoque-app",
+  "sourceRoot": "estoque-app/",
+  "summary": "Sistema de PDV/Estoque com integração WooCommerce. Web app em React, build Android via Capacitor, integrações com n8n e plugins WordPress auxiliares.",
+  "architecture": {
+    "frontend": {
+      "stack": ["React", "JSX", "Context API", "Hooks", "CSS/Tailwind (em NEWVERSIONSTOCKVENDAs)"],
+      "entryPoints": ["src/App.jsx", "src/routes/index.jsx"],
+      "ui": ["src/components/ui/*", "src/components/layout/*", "src/components/modals/*", "src/components/common/*"],
+      "themes": ["src/themes/*.css", "src/context/ThemeContext.jsx"],
+      "pages": ["src/pages/Inventory.jsx", "src/pages/Vendors.jsx", "NEWVERSIONSTOCKVENDAs/src/pages/*"],
+      "receipt": ["src/components/receipt/ThemeAwareReceipt.jsx"]
+    },
+    "services": {
+      "database": ["src/services/database.js", "src/database/index.js", "src/database/models/{Client,Product,Sale}.js"],
+      "backup": ["src/services/backup.js", "Backup/*.json"],
+      "shipping": ["src/lib/carriers/correiosApi.js", "src/lib/carriers/melhorEnvioApi.js"],
+      "products": ["src/lib/productApi.js", "src/lib/productApi.ts"],
+      "ai": ["src/services/BestPicsGeminiService.js", "src/components/BestPics*"],
+      "webhooks": ["src/api/webhooks/woocommerce.js"],
+      "utils": ["src/utils/*.js", "src/hooks/useLocalStorage.js", "src/hooks/useBackButton.js"]
+    },
+    "integrations": {
+      "woocommerce": ["pdv-vendas-*/", "src/api/webhooks/woocommerce.js", "n8n-workflows/*", "n8n-exports/*"],
+      "wordpress": [
+        "pdv-vendas/",
+        "pdv-vendas-integration/",
+        "pdv-vendas-woocommerce-integration/",
+        "pdv-wordpress-direct-integration/",
+        "pdv-vendas-image-handler/",
+        "pdv-vendas-css-plugin/",
+        "pdv-vendas-css-injector/",
+        "pdv-vendas-memory-optimizer/",
+        "pdv-vendas-theme/"
+      ],
+      "payments_pix_qr": ["src/components/QRCode_Bancos/*", "public/QRCode_Bancos/*"],
+      "images": ["chevereto-deploy/", "public/images/*"],
+      "automation": ["n8n-workflows/*", "n8n-exports/*"]
+    },
+    "mobile": {
+      "capacitor": ["android/", "capacitor.*.gradle", "capacitor.config.json (backup em backup_build_*)"],
+      "gradle": ["android/build.gradle", "android/app/build.gradle", "android/gradle.properties"]
+    },
+    "tooling_misc": {
+      "public_cart": ["public/cart-*.{js,css,html}", "scripts/backup-cart*.{js,bat}"],
+      "scripts": ["scripts/*.ps1", "scripts/*.bat", "scripts/*.js"],
+      "web_ui_agent": ["web-ui/** (Python utilitário)"],
+      "backups": ["backup_*", "CodeBackups/", "backup_components/", "backup_theme_changes/"]
+    }
+  },
+  "features": [
+    "Cadastro/gestão de Produtos, Clientes e Vendas",
+    "Vendas com recibo e suporte a temas",
+    "Dashboard e resumo de vendas (SalesSummary, Charts)",
+    "Importação de catálogo de fornecedores",
+    "Cálculo de frete (Correios, Melhor Envio)",
+    "Imagens e IA (BestPics com Gemini)",
+    "Sincronização WooCommerce (webhooks + n8n)",
+    "QR Code PIX dos bancos",
+    "Build Android via Capacitor"
+  ],
+  "data_model": {
+    "entities": ["Client", "Product", "Sale"],
+    "storage": ["localStorage (hooks)", "camada custom em services/database.js"],
+    "backups": ["Backup/*.json", "src/services/backup.js"]
+  },
+  "external_endpoints": [
+    "WooCommerce REST API",
+    "Melhor Envio API",
+    "Correios (rastreio/cálculo)",
+    "Google Gemini API"
+  ],
+  "build_targets": {
+    "web": "SPA React",
+    "android": "Capacitor/Gradle",
+    "wordpress": "Plugins auxiliares para integração"
+  },
+  "key_paths": [
+    "src/App.jsx",
+    "src/routes/index.jsx",
+    "src/context/{AppContext,AuthContext,ThemeContext}.jsx",
+    "src/components/ui/*",
+    "src/components/layout/*",
+    "src/components/modals/*",
+    "src/pages/*",
+    "src/lib/*",
+    "src/services/*",
+    "src/api/webhooks/woocommerce.js",
+    "android/app/build.gradle"
+  ],
+  "risks": [
+    "Estrutura extensa com múltiplos backups pode causar divergência de versão",
+    "Plugins WordPress duplicados/variantes exigem padronização",
+    "Camada de dados parcialmente local (localStorage) pode limitar offline-first robusto",
+    "Migração para Flutter requer reescrita total da UI e adaptação de integrações"
+  ],
+  "recommendations": [
+    "Consolidar diretórios ativos e remover backups antigos",
+    "Centralizar .env e chaves (Gemini, WooCommerce) com carregamento seguro",
+    "Definir contrato de dados para Sync (Woo <-> App) via n8n",
+    "Adicionar testes de integração e2e (fluxos de venda, sync, frete)",
+    "Documentar endpoints e fluxos críticos"
+  ]
+}
