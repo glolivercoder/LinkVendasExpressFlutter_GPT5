@@ -1,0 +1,96 @@
+{
+  "about": {
+    "purpose": "Índice de referências oficiais do Flutter para guiar a conversão e evitar inconsistências técnicas.",
+    "note": "Este arquivo não replica todo o conteúdo dos sites; lista links canônicos e resumos curtos para consulta rápida.",
+    "flutter_version_hint": "Flutter 3.22+ / Dart 3+"
+  },
+  "official": {
+    "site": {
+      "homepage": "https://flutter.dev",
+      "docs": "https://docs.flutter.dev"
+    },
+    "get_started": {
+      "install": "https://docs.flutter.dev/get-started/install",
+      "windows_desktop": "https://docs.flutter.dev/platform-integration/desktop",
+      "android_setup": "https://docs.flutter.dev/get-started/install/windows#android-setup",
+      "create_project": "https://docs.flutter.dev/get-started/test-drive?tab=vscode#create-and-run-app"
+    },
+    "architecture": {
+      "overview": "https://docs.flutter.dev/resources/architectural-overview",
+      "state_management": "https://docs.flutter.dev/data-and-backend/state-mgmt/intro",
+      "isolation_concurrency": "https://docs.flutter.dev/perf/isolates",
+      "platform_channels": "https://docs.flutter.dev/platform-integration/platform-channels"
+    },
+    "ui": {
+      "material_3": "https://docs.flutter.dev/ui/design/material",
+      "adaptive": "https://docs.flutter.dev/ui/adaptive",
+      "navigation": "https://docs.flutter.dev/ui/navigation",
+      "images": "https://docs.flutter.dev/ui/assets/assets-and-images",
+      "accessibility": "https://docs.flutter.dev/ui/accessibility-and-localization/accessibility",
+      "localization": "https://docs.flutter.dev/ui/accessibility-and-localization/internationalization"
+    },
+    "packages": {
+      "pub_dev": "https://pub.dev/",
+      "dio": "https://pub.dev/packages/dio",
+      "go_router": "https://pub.dev/packages/go_router",
+      "flutter_riverpod": "https://pub.dev/packages/flutter_riverpod",
+      "drift": "https://pub.dev/packages/drift",
+      "sqlite3_flutter_libs": "https://pub.dev/packages/sqlite3_flutter_libs",
+      "hive": "https://pub.dev/packages/hive",
+      "hive_flutter": "https://pub.dev/packages/hive_flutter",
+      "qr_flutter": "https://pub.dev/packages/qr_flutter",
+      "cached_network_image": "https://pub.dev/packages/cached_network_image",
+      "google_generative_ai": "https://pub.dev/packages/google_generative_ai"
+    },
+    "platforms": {
+      "windows": {
+        "desktop_support": "https://docs.flutter.dev/platform-integration/desktop",
+        "release_build": "https://docs.flutter.dev/deployment/windows"
+      },
+      "android": {
+        "release_build": "https://docs.flutter.dev/deployment/android",
+        "app_signing": "https://docs.flutter.dev/deployment/android#sign-the-app"
+      },
+      "web": {
+        "optional": "https://docs.flutter.dev/platform-integration/web"
+      }
+    },
+    "testing": {
+      "unit_widget_integration": "https://docs.flutter.dev/testing",
+      "golden_tests": "https://docs.flutter.dev/cookbook/testing/golden-files"
+    },
+    "performance": {
+      "perf_overview": "https://docs.flutter.dev/perf/rendering-performance",
+      "profiling": "https://docs.flutter.dev/tools/devtools/performance"
+    }
+  },
+  "conversion_guides": {
+    "routing": {
+      "recommendation": "Utilizar go_router (oficialmente referenciado) para rotas declarativas e deep links.",
+      "docs": "https://pub.dev/packages/go_router"
+    },
+    "state": {
+      "recommendation": "Provider ou Riverpod. Para este projeto, Riverpod pela previsibilidade e escalabilidade.",
+      "docs": "https://pub.dev/packages/flutter_riverpod"
+    },
+    "storage": {
+      "local_sqlite": "https://pub.dev/packages/drift",
+      "kv_store": "https://pub.dev/packages/hive"
+    },
+    "network": {
+      "http_client": "https://pub.dev/packages/dio",
+      "retry_timeout": "https://pub.dev/packages/dio#interceptors"
+    }
+  },
+  "ui_ux_principles": [
+    "Material 3 com tokens consistentes de cor/typography/shape",
+    "Modo claro/escuro com contraste AA e respeito a ThemeMode.system",
+    "Layout adaptativo: NavigationBar em telas pequenas e NavigationRail/Drawer em telas grandes (Windows)",
+    "Listas e formulários com validação em tempo real e mensagens de erro claras",
+    "Gestos e foco acessíveis (atalhos no desktop e navegação por teclado)",
+    "Feedback imediato em ações (snackbars/dialogs), estados de carregamento e vazios",
+    "Arquitetura por features, rotas aninhadas e DI via Riverpod"
+  ]
+}
+
+
